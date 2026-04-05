@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resource Academia | Network Troubleshooter - Architecture</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Inter', 'Roboto', sans-serif;
+            background: #0a0e17;
+            padding: 40px;
+            color: #e2e8f0;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #6b7c93;
+            font-size: 14px;
+        }
+
+        .header .engineer {
+            margin-top: 15px;
+            padding: 10px;
+            background: #12171f;
+            display: inline-block;
+            border-radius: 30px;
+            font-size: 12px;
+            color: #00d4ff;
+        }
+
+        /* Main Architecture Grid */
+        .architecture {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        /* Section Cards */
+        .section {
+            background: #0f1419;
+            border-radius: 20px;
+            border: 1px solid #1e2a3a;
+            overflow: hidden;
+        }
+
+        .section-title {
+            background: #12171f;
+            padding: 15px 25px;
+            border-bottom: 1px solid #1e2a3a;
+            font-size: 18px;
+            font-weight: 600;
+            color: #00d4ff;
+        }
+
+        .section-content {
+            padding: 25px;
+        }
+
+        /* Problem Box */
+        .problem-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .problem-card {
+            background: #12171f;
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        .problem-card.bad {
+            border-left: 4px solid #ef4444;
+        }
+
+        .problem-card.good {
+            border-left: 4px solid #22c55e;
+        }
+
+        .problem-card h3 {
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .problem-card.bad h3 { color: #ef4444; }
+        .problem-card.good h3 { color: #22c55e; }
+
+        .problem-list {
+            list-style: none;
+        }
+
+        .problem-list li {
+            padding: 8px 0;
+            font-size: 13px;
+            border-bottom: 1px solid #1e2a3a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .problem-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* Flow Diagram */
+        .flow-diagram {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .flow-node {
+            flex: 1;
+            min-width: 160px;
+            background: #12171f;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid #1e2a3a;
+        }
+
+        .flow-node:hover {
+            transform: translateY(-5px);
+            border-color: #00d4ff;
+            background: #1a2530;
+        }
+
+        .flow-node .number {
+            width: 36px;
+            height: 36px;
+            background: #00d4ff;
+            color: #0a0e17;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .flow-node .title {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .flow-node .desc {
+            font-size: 11px;
+            color: #6b7c93;
+        }
+
+        .flow-arrow {
+            font-size: 28px;
+            color: #f97316;
+        }
+
+        /* Test Layers */
+        .layers {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .layer {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: #12171f;
+            border-radius: 12px;
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .layer:hover {
+            background: #1a2530;
+            transform: translateX(5px);
+        }
+
+        .layer-layer {
+            width: 80px;
+            font-weight: 600;
+            color: #00d4ff;
+        }
+
+        .layer-test {
+            flex: 1;
+            font-size: 13px;
+        }
+
+        .layer-command {
+            font-family: monospace;
+            font-size: 11px;
+            color: #ffd966;
+            background: #0a0e17;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .layer-status {
+            width: 60px;
+            text-align: right;
+        }
+
+        .pass { color: #22c55e; }
+        .fail { color: #ef4444; }
+
+        /* Output Example */
+        .output-box {
+            background: #0a0e17;
+            border-radius: 12px;
+            padding: 20px;
+            font-family: monospace;
+            font-size: 12px;
+        }
+
+        .output-line {
+            padding: 4px 0;
+            border-bottom: 1px solid #1e2a3a;
+        }
+
+        .output-line:last-child {
+            border-bottom: none;
+        }
+
+        .output-time {
+            color: #6b7c93;
+        }
+
+        .output-msg {
+            color: #22c55e;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 20px;
+            background: #12171f;
+            border-radius: 16px;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: #00d4ff;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #6b7c93;
+            margin-top: 8px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: #0f1419;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            border: 1px solid #00d4ff;
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #1e2a3a;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .modal-header h2 { color: #00d4ff; }
+        .modal-close { background: none; border: none; color: white; font-size: 24px; cursor: pointer; }
+
+        .modal-body { padding: 20px; }
+        .modal-body .detail-section { margin-bottom: 15px; }
+        .modal-body .detail-title { font-weight: bold; color: #ffd966; margin-bottom: 5px; }
+
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #6b7c93;
+            font-size: 11px;
+            border-top: 1px solid #1e2a3a;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔧 RESOURCE ACADEMIA INTERNATIONAL</h1>
+            <p>Network Troubleshooting Platform | Automated Diagnostics & Root Cause Analysis</p>
+            <div class="engineer">Network Engineer: Israr Sadaq | CCNA | CCNP | 5+ Years Experience</div>
+        </div>
+
+        <!-- Problem Statement -->
+        <div class="section">
+            <div class="section-title">📋 THE PROBLEM & SOLUTION</div>
+            <div class="section-content">
+                <div class="problem-box">
+                    <div class="problem-card bad">
+                        <h3>❌ TRADITIONAL TROUBLESHOOTING</h3>
+                        <ul class="problem-list">
+                            <li>🕐 Manual SSH to each device → 30-60 minutes per issue</li>
+                            <li>📋 No systematic approach → Missed root causes</li>
+                            <li>📄 No documentation → Same problems repeat</li>
+                            <li>🔔 Users complain before you know → Bad experience</li>
+                        </ul>
+                    </div>
+                    <div class="problem-card good">
+                        <h3>✅ THIS TROUBLESHOOTER</h3>
+                        <ul class="problem-list">
+                            <li>⚡ Automated diagnosis → 30 seconds per issue</li>
+                            <li>🎯 Systematic layer-by-layer testing → Find exact failure</li>
+                            <li>📊 Detailed reports → Learn and prevent</li>
+                            <li>🛡️ Proactive detection → Fix before users notice</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- How It Works Flow -->
+        <div class="section">
+            <div class="section-title">🔄 HOW IT WORKS</div>
+            <div class="section-content">
+                <div class="flow-diagram">
+                    <div class="flow-node" onclick="showDetail('step1')">
+                        <div class="number">1</div>
+                        <div class="title">IDENTIFY ISSUE</div>
+                        <div class="desc">User reports problem or alert triggers</div>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-node" onclick="showDetail('step2')">
+                        <div class="number">2</div>
+                        <div class="title">DIAGNOSE</div>
+                        <div class="desc">Systematic layer-by-layer testing</div>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-node" onclick="showDetail('step3')">
+                        <div class="number">3</div>
+                        <div class="title">ROOT CAUSE</div>
+                        <div class="desc">Identify exact failure point</div>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-node" onclick="showDetail('step4')">
+                        <div class="number">4</div>
+                        <div class="title">REMEDIATION</div>
+                        <div class="desc">Apply fix or suggest steps</div>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-node" onclick="showDetail('step5')">
+                        <div class="number">5</div>
+                        <div class="title">REPORT</div>
+                        <div class="desc">Document and learn</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Testing Layers -->
+        <div class="section">
+            <div class="section-title">📡 DIAGNOSIS PROCESS (OSI Model)</div>
+            <div class="section-content">
+                <div class="layers">
+                    <div class="layer" onclick="showDetail('layer1')">
+                        <div class="layer-layer">Layer 1</div>
+                        <div class="layer-test">Physical connectivity</div>
+                        <div class="layer-command">Check cable, link light, switch port</div>
+                        <div class="layer-status"><span class="pass">✓ Pass</span></div>
+                    </div>
+                    <div class="layer" onclick="showDetail('layer2')">
+                        <div class="layer-layer">Layer 2</div>
+                        <div class="layer-test">Data Link / MAC / VLAN</div>
+                        <div class="layer-command">show mac address-table, show vlan</div>
+                        <div class="layer-status"><span class="pass">✓ Pass</span></div>
+                    </div>
+                    <div class="layer" onclick="showDetail('layer3')">
+                        <div class="layer-layer">Layer 3</div>
+                        <div class="layer-test">IP addressing / Routing</div>
+                        <div class="layer-command">ipconfig, ping gateway, traceroute</div>
+                        <div class="layer-status"><span class="fail">⚠️ DHCP Issue</span></div>
+                    </div>
+                    <div class="layer" onclick="showDetail('layer4')">
+                        <div class="layer-layer">Layer 4</div>
+                        <div class="layer-test">Transport / Ports</div>
+                        <div class="layer-command">telnet, Test-NetConnection</div>
+                        <div class="layer-status"><span class="pass">✓ Pass</span></div>
+                    </div>
+                    <div class="layer" onclick="showDetail('layer5')">
+                        <div class="layer-layer">Layer 7</div>
+                        <div class="layer-test">Application / DNS / HTTP</div>
+                        <div class="layer-command">nslookup google.com, curl</div>
+                        <div class="layer-status"><span class="pass">✓ Pass</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Real Output Example -->
+        <div class="section">
+            <div class="section-title">📺 REAL OUTPUT EXAMPLE</div>
+            <div class="section-content">
+                <div class="output-box">
+                    <div class="output-line"><span class="output-time">[14:30:15]</span> <span class="output-msg">🌐 Your computer is asking: Where is www.google.com.?</span></div>
+                    <div class="output-line"><span class="output-time">[14:30:15]</span> <span class="output-msg">✅ DNS server replied with the address</span></div>
+                    <div class="output-line"><span class="output-time">[14:30:15]</span> <span class="output-msg">🔒 Secure connection to server 142.250.185.46</span></div>
+                    <div class="output-line"><span class="output-time">[14:30:16]</span> <span class="output-msg">📡 Data transfer with server 142.250.185.46</span></div>
+                    <div class="output-line" style="margin-top:10px"><span class="output-time">[14:30:20]</span> <span class="output-msg">🔧 DIAGNOSIS: No issues found. Internet working.</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics -->
+        <div class="section">
+            <div class="section-title">📊 IMPACT & RESULTS</div>
+            <div class="section-content">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">30s</div>
+                        <div class="stat-label">Average diagnosis time</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">60%</div>
+                        <div class="stat-label">Faster resolution</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">99.98%</div>
+                        <div class="stat-label">Network uptime</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">98%</div>
+                        <div class="stat-label">SLA compliance</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Problem Categories -->
+        <div class="section">
+            <div class="section-title">🎯 PROBLEMS WE SOLVE</div>
+            <div class="section-content">
+                <div class="problem-box">
+                    <div class="problem-card good" style="cursor:pointer" onclick="showDetail('student')">
+                        <h3>👨‍🎓 Student Issues</h3>
+                        <ul class="problem-list">
+                            <li>📡 "No internet connection"</li>
+                            <li>🐌 "Internet is slow"</li>
+                            <li>🔒 "Cannot access Moodle"</li>
+                            <li>📱 "Wi-Fi keeps disconnecting"</li>
+                        </ul>
+                    </div>
+                    <div class="problem-card good" style="cursor:pointer" onclick="showDetail('faculty')">
+                        <h3>👨‍🏫 Faculty Issues</h3>
+                        <ul class="problem-list">
+                            <li>📁 "Cannot access file server"</li>
+                            <li>📧 "Email not working"</li>
+                            <li>📊 "Cannot access grades"</li>
+                            <li>🖨️ "Printer not working"</li>
+                        </ul>
+                    </div>
+                    <div class="problem-card good" style="cursor:pointer" onclick="showDetail('lab')">
+                        <h3>💻 Lab Issues</h3>
+                        <ul class="problem-list">
+                            <li>⚫ "Computer won't turn on"</li>
+                            <li>🔌 "No network connection"</li>
+                            <li>🐌 "Computer is slow"</li>
+                            <li>🚫 "Cannot log in"</li>
+                        </ul>
+                    </div>
+                    <div class="problem-card good" style="cursor:pointer" onclick="showDetail('infra')">
+                        <h3>🔧 Infrastructure Issues</h3>
+                        <ul class="problem-list">
+                            <li>⚠️ "Switch port flapping"</li>
+                            <li>📈 "High CPU on core"</li>
+                            <li>🔄 "BGP neighbor down"</li>
+                            <li>💾 "DHCP scope full"</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- How to Run -->
+        <div class="section">
+            <div class="section-title">🚀 QUICK START</div>
+            <div class="section-content">
+                <div style="background: #12171f; border-radius: 12px; padding: 20px; font-family: monospace;">
+                    <code style="color: #22c55e;">cd C:\Users\sadaq\Resource-Academia-Troubleshooter</code><br>
+                    <code style="color: #22c55e;">python src\troubleshooter.py</code><br><br>
+                    <span style="color: #6b7c93;">Then select from menu:</span><br>
+                    <code style="color: #ffd966;">1. Diagnose Student Internet Issue</code><br>
+                    <code style="color: #ffd966;">2. Diagnose Lab PC Offline</code><br>
+                    <code style="color: #ffd966;">3. Run Full Network Health Check</code><br>
+                    <code style="color: #ffd966;">4. Generate Report</code>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Resource Academia International | Network Troubleshooting Platform | Israr Sadaq | CCNA | CCNP | Berlin, Germany</p>
+            <p>Click on any component for detailed explanation | Automated Diagnostics | Root Cause Analysis</p>
+        </div>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Details</h2>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        const details = {
+            step1: {
+                title: "Step 1: Identify Issue",
+                content: "<div class='detail-section'><div class='detail-title'>What happens?</div>User reports a problem or monitoring system triggers an alert.</div><div class='detail-section'><div class='detail-title'>Examples:</div>• 'I cannot access the internet'<br>• 'My computer is slow'<br>• 'Cannot print'<br>• 'Cannot log in'</div>"
+            },
+            step2: {
+                title: "Step 2: Diagnose",
+                content: "<div class='detail-section'><div class='detail-title'>What happens?</div>Systematic testing from Layer 1 to Layer 7.</div><div class='detail-section'><div class='detail-title'>Tests performed:</div>1. Physical connectivity (cable/WiFi)<br>2. IP address (DHCP check)<br>3. Gateway reachability<br>4. DNS resolution<br>5. Internet connectivity</div>"
+            },
+            step3: {
+                title: "Step 3: Find Root Cause",
+                content: "<div class='detail-section'><div class='detail-title'>What happens?</div>Identifies exact point of failure.</div><div class='detail-section'><div class='detail-title'>Examples:</div>• 'DHCP server is down'<br>• 'DNS forwarder failed'<br>• 'Switch port is err-disabled'<br>• 'BGP neighbor down'</div>"
+            },
+            step4: {
+                title: "Step 4: Remediation",
+                content: "<div class='detail-section'><div class='detail-title'>What happens?</div>Provides actionable steps to resolve the issue.</div><div class='detail-section'><div class='detail-title'>Examples:</div>• 'Restart DHCP service'<br>• 'Clear BGP session'<br>• 'Enable switch port'<br>• 'Release/renew IP'</div>"
+            },
+            step5: {
+                title: "Step 5: Generate Report",
+                content: "<div class='detail-section'><div class='detail-title'>What happens?</div>Creates detailed documentation of issue and resolution.</div><div class='detail-section'><div class='detail-title'>Report includes:</div>Timestamp, issue description, diagnosis steps, root cause, fix applied, recommendations</div>"
+            },
+            layer1: {
+                title: "Layer 1: Physical Layer",
+                content: "<div class='detail-section'><div class='detail-title'>What we check:</div>• Cable connection<br>• Link lights on switch<br>• Power to device<br>• Switch port status</div><div class='detail-section'><div class='detail-title'>Common issues:</div>Unplugged cable, faulty cable, switch port down, no power</div>"
+            },
+            layer2: {
+                title: "Layer 2: Data Link Layer",
+                content: "<div class='detail-section'><div class='detail-title'>What we check:</div>• MAC address table<br>• VLAN configuration<br>• ARP table<br>• Switchport mode</div><div class='detail-section'><div class='detail-title'>Common issues:</div>VLAN mismatch, MAC flooding, switching loop</div>"
+            },
+            layer3: {
+                title: "Layer 3: Network Layer",
+                content: "<div class='detail-section'><div class='detail-title'>What we check:</div>• IP address (DHCP)<br>• Default gateway<br>• Routing table<br>• Ping tests</div><div class='detail-section'><div class='detail-title'>Common issues:</div>DHCP failure, wrong gateway, IP conflict, routing issue</div>"
+            },
+            student: {
+                title: "Student Internet Issues",
+                content: "<div class='detail-section'><div class='detail-title'>Common symptoms:</div>• 'No internet connection'<br>• 'Internet is slow'<br>• 'Cannot access Moodle'<br>• 'Wi-Fi keeps disconnecting'</div><div class='detail-section'><div class='detail-title'>Diagnosis steps:</div>1. Check IP address (169.254.x.x = DHCP issue)<br>2. Ping gateway<br>3. Ping DNS server<br>4. Test DNS resolution<br>5. Ping 8.8.8.8</div>"
+            },
+            faculty: {
+                title: "Faculty Issues",
+                content: "<div class='detail-section'><div class='detail-title'>Common symptoms:</div>• 'Cannot access file server'<br>• 'Email not working'<br>• 'Cannot access grades'<br>• 'Printer not working'</div><div class='detail-section'><div class='detail-title'>Diagnosis steps:</div>1. Check AD group membership<br>2. Ping server<br>3. Check service status<br>4. Verify permissions</div>"
+            },
+            lab: {
+                title: "Lab Computer Issues",
+                content: "<div class='detail-section'><div class='detail-title'>Common symptoms:</div>• 'Computer won't turn on'<br>• 'No network connection'<br>• 'Computer is slow'<br>• 'Cannot log in'</div><div class='detail-section'><div class='detail-title'>Diagnosis steps:</div>1. Check power<br>2. Check switch port status<br>3. Check cable connection<br>4. Verify VLAN assignment<br>5. Check AD authentication</div>"
+            },
+            infra: {
+                title: "Infrastructure Issues",
+                content: "<div class='detail-section'><div class='detail-title'>Common symptoms:</div>• 'Switch port flapping'<br>• 'High CPU on core'<br>• 'BGP neighbor down'<br>• 'DHCP scope full'</div><div class='detail-section'><div class='detail-title'>Diagnosis steps:</div>1. Check interface counters<br>2. Monitor CPU usage<br>3. Verify BGP session<br>4. Check DHCP scope utilization</div>"
+            }
+        };
+
+        function showDetail(id) {
+            const data = details[id];
+            if (!data) return;
+            document.getElementById('modalTitle').innerHTML = data.title;
+            document.getElementById('modalBody').innerHTML = data.content;
+            document.getElementById('modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

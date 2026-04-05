@@ -1,0 +1,11 @@
+============================================================
+RESOURCE ACADEMIA INTERNATIONAL
+Network Diagnostic Report - 2026-04-05 09:49:21
+Network Engineer: Israr Sadaq | CCNA | CCNP
+============================================================
+
+ISSUES FOUND:
+  - DC01 unreachable
+  - FS01 unreachable
+
+Results: {}

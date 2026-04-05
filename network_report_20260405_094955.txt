@@ -1,0 +1,11 @@
+============================================================
+RESOURCE ACADEMIA INTERNATIONAL
+Network Diagnostic Report - 2026-04-05 09:49:55
+Network Engineer: Israr Sadaq | CCNA | CCNP
+============================================================
+
+ISSUES FOUND:
+  - Core Switch is down
+  - Gateway is down
+
+Results: {'Core Switch': 'DOWN', 'Gateway': 'DOWN', 'Google DNS': 'UP', 'Cloudflare DNS': 'UP'}
